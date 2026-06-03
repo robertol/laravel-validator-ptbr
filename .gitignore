@@ -6,3 +6,4 @@ laravel-validator-ptbr.sublime-project
 laravel-validator-ptbr.sublime-workspace
 /.phpintel/
 .phpunit.cache/
+.phpunit.result.cache

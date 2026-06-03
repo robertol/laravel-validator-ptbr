@@ -2,15 +2,17 @@
 
 namespace ValidatorPTBr\Rules;
 
-use Illuminate\Contracts\Validation\Rule;
+use Illuminate\Contracts\Validation\ValidationRule;
+use ValidatorPTBr\Rules\Concerns\HasValidationRule;
 
 /**
  * @author Wallace Maxters <wallacemaxters@gmail.com>
 */
-class FormatoPlacaDeVeiculo implements Rule
+class FormatoPlacaDeVeiculo implements ValidationRule
 {
+    use HasValidationRule;
+    
 
-   
     /**
      * Valida se o formato de placa de veículo está correto.
      *

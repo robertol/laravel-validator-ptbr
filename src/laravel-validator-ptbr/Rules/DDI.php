@@ -2,20 +2,16 @@
 
 namespace ValidatorPTBr\Rules;
 
-use Illuminate\Contracts\Validation\Rule;
+use Illuminate\Contracts\Validation\ValidationRule;
+use ValidatorPTBr\Rules\Concerns\HasValidationRule;
 
 /**
  * @author Roberto Oliveira <smuxbr@gmail.com>
  */
-class DDI implements Rule
+class DDI implements ValidationRule
 {
+    use HasValidationRule;
 
-    /**
-     * Valida o formato do DDI
-     * @param string $attribute
-     * @param string $value
-     * @return boolean
-    */
     public function passes($attribute, $value): bool
     {
         return preg_match('/^\+([1-9]\d{0,2})$/', $value) > 0;

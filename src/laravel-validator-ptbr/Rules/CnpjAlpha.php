@@ -2,23 +2,16 @@
 
 namespace ValidatorPTBr\Rules;
 
-use Illuminate\Contracts\Validation\Rule;
+use Illuminate\Contracts\Validation\ValidationRule;
+use ValidatorPTBr\Rules\Concerns\HasValidationRule;
 
 /**
  * @author Roberto Oliveira <smuxbr@gmail.com>
  */
-class CnpjAlpha implements Rule
+class CnpjAlpha implements ValidationRule
 {
+    use HasValidationRule;
 
-
-
-    /**
-     * Valida se o CNPJ é válido
-     * 
-     * @param string $attribute
-     * @param string $value
-     * @return boolean
-    */
     public function passes($attribute, $value)
     {
         $c = preg_replace('/((?![0-9A-Z]).)/', '', strtoupper($value));
@@ -27,14 +20,10 @@ class CnpjAlpha implements Rule
 
         if (strlen($c) != 14) {
             return false;
-
         }
 
-        // Remove sequências repetidas como "111111111111"
         // https://github.com/LaravelLegends/laravel-validator-ptbr/issues/4
-
         elseif (preg_match("/^{$c[0]}{14}$/", $c) > 0) {
-
             return false;
         }
 
@@ -51,12 +40,10 @@ class CnpjAlpha implements Rule
         }
 
         return true;
-
     }
-
 
     public function message()
     {
-    	return 'O campo :attribute não é um CNPJ válido.';
+        return 'O campo :attribute não é um CNPJ válido.';
     }
 }

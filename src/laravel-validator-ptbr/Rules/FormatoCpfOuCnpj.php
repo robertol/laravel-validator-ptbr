@@ -2,13 +2,16 @@
 
 namespace ValidatorPTBr\Rules;
 
-use Illuminate\Contracts\Validation\Rule;
+use Illuminate\Contracts\Validation\ValidationRule;
+use ValidatorPTBr\Rules\Concerns\HasValidationRule;
 
 /**
  * @author Wallace Maxters <wallacemaxters@gmail.com>
 */
-class FormatoCpfOuCnpj implements Rule
+class FormatoCpfOuCnpj implements ValidationRule
 {
+
+    use HasValidationRule;
 
     
     /**

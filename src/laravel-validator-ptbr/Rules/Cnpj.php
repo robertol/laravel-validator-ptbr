@@ -2,15 +2,15 @@
 
 namespace ValidatorPTBr\Rules;
 
-use Illuminate\Contracts\Validation\Rule;
+use Illuminate\Contracts\Validation\ValidationRule;
+use ValidatorPTBr\Rules\Concerns\HasValidationRule;
 
 /**
  * @author Wallace Maxters <wallacemaxters@gmail.com>
  */
-class Cnpj implements Rule
+class Cnpj implements ValidationRule
 {
-
-
+    use HasValidationRule;
 
     /**
      * Valida se o CNPJ é válido
@@ -21,7 +21,7 @@ class Cnpj implements Rule
     */
     public function passes($attribute, $value)
     {
-        $c = preg_replace('/\D/', '', $value);
+        $c = preg_replace('/((?![0-9A-Z]).)/', '', strtoupper($value));
 
         $b = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
 
@@ -38,13 +38,13 @@ class Cnpj implements Rule
             return false;
         }
 
-        for ($i = 0, $n = 0; $i < 12; $n += $c[$i] * $b[++$i]);
+        for ($i = 0, $n = 0; $i < 12; $n += (ord($c[$i]) - 48) * $b[++$i]);
 
         if ($c[12] != ((($n %= 11) < 2) ? 0 : 11 - $n)) {
             return false;
         }
 
-        for ($i = 0, $n = 0; $i <= 12; $n += $c[$i] * $b[$i++]);
+        for ($i = 0, $n = 0; $i <= 12; $n += (ord($c[$i]) - 48) * $b[$i++]);
 
         if ($c[13] != ((($n %= 11) < 2) ? 0 : 11 - $n)) {
             return false;

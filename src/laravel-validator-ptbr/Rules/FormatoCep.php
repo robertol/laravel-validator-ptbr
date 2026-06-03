@@ -2,15 +2,16 @@
 
 namespace ValidatorPTBr\Rules;
 
-use Illuminate\Contracts\Validation\Rule;
+use Illuminate\Contracts\Validation\ValidationRule;
+use ValidatorPTBr\Rules\Concerns\HasValidationRule;
 
 /**
  * @author Wallace Maxters <wallacemaxters@gmail.com>
  */
-class FormatoCep implements Rule
+class FormatoCep implements ValidationRule
 {
+    use HasValidationRule;
 
-   
     /**
      * Valida se o formato de CEP está correto
      *

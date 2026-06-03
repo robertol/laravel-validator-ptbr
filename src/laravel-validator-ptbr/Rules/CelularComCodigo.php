@@ -2,14 +2,15 @@
 
 namespace ValidatorPTBr\Rules;
 
-use Illuminate\Contracts\Validation\Rule;
+use Illuminate\Contracts\Validation\ValidationRule;
+use ValidatorPTBr\Rules\Concerns\HasValidationRule;
 
 /**
  * @author Wallace Maxters <wallacemaxters@gmail.com>
 */
-class CelularComCodigo implements Rule
+class CelularComCodigo implements ValidationRule
 {
-
+    use HasValidationRule;
     
     /**
      * Valida o formato do celular com código do país
@@ -20,7 +21,7 @@ class CelularComCodigo implements Rule
     */
     public function passes($attribute, $value)
     {
-        return preg_match('/^[+][1-9]{2}\s?\(\d{2}\)\s?\d{4,5}\-\d{4}$/', $value) > 0;
+        return preg_match('/^[+]\d{1,2}\s?\([1-9]{2}\)\s?\d{4,5}-\d{4}$/', $value) > 0;
     }
 
     public function message()

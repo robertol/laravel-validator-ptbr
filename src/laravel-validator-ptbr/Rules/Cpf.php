@@ -2,13 +2,16 @@
 
 namespace ValidatorPTBr\Rules;
 
-use Illuminate\Contracts\Validation\Rule;
+use Illuminate\Contracts\Validation\ValidationRule;
+use ValidatorPTBr\Rules\Concerns\HasValidationRule;
 
 /**
  * @author Wallace Maxters <wallacemaxters@gmail.com>
  */
-class Cpf implements Rule
+class Cpf implements ValidationRule
 {
+    use HasValidationRule;
+
     /**
      * Valida se o CPF é válido
      * 

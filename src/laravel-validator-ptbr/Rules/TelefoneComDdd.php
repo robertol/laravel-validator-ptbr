@@ -2,13 +2,16 @@
 
 namespace ValidatorPTBr\Rules;
 
-use Illuminate\Contracts\Validation\Rule;
+use Illuminate\Contracts\Validation\ValidationRule;
+use ValidatorPTBr\Rules\Concerns\HasValidationRule;
 
 /**
  * @author Wallace Maxters <wallacemaxters@gmail.com>
  */
-class TelefoneComDdd implements Rule
+class TelefoneComDdd implements ValidationRule
 {
+    use HasValidationRule;
+
     /**
      * Valida o formato do telefone junto com o ddd
      * 
@@ -19,7 +22,7 @@ class TelefoneComDdd implements Rule
 
     public function passes($attribute, $value)
     {
-        return preg_match('/^\(\d{2}\)\s?\d{4}-\d{4}$/', $value) > 0;
+        return preg_match('/^\([1-9]{2}\)\s?\d{4}-\d{4}$/', $value) > 0;
     }
 
 

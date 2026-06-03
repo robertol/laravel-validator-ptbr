@@ -2,14 +2,15 @@
 
 namespace ValidatorPTBr\Rules;
 
-use Illuminate\Contracts\Validation\Rule;
+use Illuminate\Contracts\Validation\ValidationRule;
+use ValidatorPTBr\Rules\Concerns\HasValidationRule;
 
 /**
 * @author Wallace Maxters <wallacemaxters@gmail.com>
 */
-class FormatoCnpj implements Rule
+class FormatoCnpj implements ValidationRule
 {
-
+    use HasValidationRule;
     
     /**
      * 
@@ -21,7 +22,7 @@ class FormatoCnpj implements Rule
     */
     public function passes($attribute, $value)
     {
-        return preg_match('/^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$/', $value) > 0;
+        return preg_match('/^[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}\/[0-9A-Z]{4}-\d{2}$/', $value) > 0;
     }
 
     public function message()

@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Validator;
-use ValidatorPTBrValidator;
 
 class TestValidator extends Orchestra\Testbench\TestCase
 {
@@ -22,9 +21,15 @@ class TestValidator extends Orchestra\Testbench\TestCase
             ['errado' => 'telefone-com-ddd']
         );
 
+        $dddInvalido = Validator::make(
+            ['errado' => '(09)3500-4444'],
+            ['errado' => 'telefone-com-ddd']
+        );
+
         $this->assertTrue($correct->passes());
 
         $this->assertTrue($incorrect->fails());
+        $this->assertTrue($dddInvalido->fails());
     }
 
     public function testTelefoneComCodigo()
@@ -39,9 +44,15 @@ class TestValidator extends Orchestra\Testbench\TestCase
             ['errado' => 'telefone-com-codigo']
         );
 
+        $dddInvalido = Validator::make(
+            ['errado' => '+55(09)3500-4444'],
+            ['errado' => 'telefone-com-codigo']
+        );
+
         $this->assertTrue($correct->passes());
 
         $this->assertTrue($incorrect->fails());
+        $this->assertTrue($dddInvalido->fails());
     }
 
     public function testCelularComDdd()
@@ -56,9 +67,15 @@ class TestValidator extends Orchestra\Testbench\TestCase
             ['errado' => 'celular-com-ddd']
         );
 
+        $dddInvalido = Validator::make(
+            ['errado' => '(09)98899-4444'],
+            ['errado' => 'celular-com-ddd']
+        );
+
         $this->assertTrue($correct->passes());
 
         $this->assertTrue($incorrect->fails());
+        $this->assertTrue($dddInvalido->fails());
     }
 
     public function testCelularComCodigo()
@@ -73,9 +90,15 @@ class TestValidator extends Orchestra\Testbench\TestCase
             ['errado' => 'celular-com-codigo']
         );
 
+        $dddInvalido = Validator::make(
+            ['errado' => '+55(09)98899-4444'],
+            ['errado' => 'celular-com-codigo']
+        );
+
         $this->assertTrue($correct->passes());
 
         $this->assertTrue($incorrect->fails());
+        $this->assertTrue($dddInvalido->fails());
     }
 
     public function testCelular()

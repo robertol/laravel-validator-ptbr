@@ -2,23 +2,20 @@
 
 namespace ValidatorPTBr\Rules;
 
-use Illuminate\Contracts\Validation\Rule;
+use Illuminate\Contracts\Validation\ValidationRule;
+use ValidatorPTBr\Rules\Concerns\HasValidationRule;
 
 /**
  * @author Roberto Oliveira <smuxbr@gmail.com>
  */
-class DDISemMascara implements Rule
+class DDISemMascara implements ValidationRule
 {
+    use HasValidationRule;
 
-    /**
-     * Valida o formato do DDI sem mascara
-     * @param string $attribute
-     * @param string $value
-     * @return boolean
-    */
     public function passes($attribute, $value)
     {
-        $value = preg_replace('/^\+/', '', $value); // Remove "+"
+        $value = preg_replace('/^\+/', '', $value);
+
         return preg_match('/^([1-9]\d{0,2})$/', $value) > 0;
     }
 
