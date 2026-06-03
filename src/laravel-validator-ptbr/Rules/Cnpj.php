@@ -13,7 +13,7 @@ class Cnpj implements ValidationRule
     use HasValidationRule;
 
     /**
-     * Valida se o CNPJ é válido
+     * Valida se o CNPJ é válido (numérico ou alfanumérico).
      * 
      * @param string $attribute
      * @param string $value

@@ -21,7 +21,8 @@ class CpfOuCnpj implements ValidationRule
 	*/
 	public function passes($attribute, $value)
 	{
-		return (new Cpf)->passes($attribute, $value) || (new Cnpj)->passes($attribute, $value);
+		return (new Cpf)->passes($attribute, $value)
+			|| (new Cnpj)->passes($attribute, $value);
 	}
 
 	public function message()

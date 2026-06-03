@@ -31,7 +31,6 @@ class ValidatorProvider extends ServiceProvider
             'celular_com_codigo_sem_mascara' => \ValidatorPTBr\Rules\CelularComCodigoSemMascara::class,
             'cnh'                            => \ValidatorPTBr\Rules\Cnh::class,
             'cnpj'                           => \ValidatorPTBr\Rules\Cnpj::class,
-            'cnpj_alpha'                     => \ValidatorPTBr\Rules\CnpjAlpha::class,
             'cns'                            => \ValidatorPTBr\Rules\Cns::class,
             'cpf'                            => \ValidatorPTBr\Rules\Cpf::class,
             'ddi'                            => \ValidatorPTBr\Rules\DDI::class,

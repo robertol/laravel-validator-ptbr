@@ -283,7 +283,7 @@ class TestRules extends Orchestra\Testbench\TestCase
     {
 
 
-        foreach (['981.366.228-09', '56.611.605/0001-73', '49851807000127'] as $valor) {
+        foreach (['981.366.228-09', '56.611.605/0001-73', '49851807000127', '12.ABC.345/01DE-35'] as $valor) {
 
             $validator = Validator::make(
                 ['valido' => $valor],
@@ -293,7 +293,7 @@ class TestRules extends Orchestra\Testbench\TestCase
             $this->assertTrue($validator->passes());
         }
 
-        foreach (['000.366.228-09', '11.611.605/0001-73', '22851807000127'] as $valor) {
+        foreach (['000.366.228-09', '11.611.605/0001-73', '22851807000127', '12.ABC.345/01DE-36'] as $valor) {
 
             $validator = Validator::make(
                 ['invalido' => $valor],
@@ -309,7 +309,7 @@ class TestRules extends Orchestra\Testbench\TestCase
     {
 
 
-        foreach (['981.366.228-09', '000.000.000-00', '56.611.605/0001-73'] as $valor) {
+        foreach (['981.366.228-09', '000.000.000-00', '56.611.605/0001-73', '12.ABC.345/01DE-35'] as $valor) {
 
             $validator = Validator::make(
                 ['valido' => $valor],
@@ -319,7 +319,7 @@ class TestRules extends Orchestra\Testbench\TestCase
             $this->assertTrue($validator->passes());
         }
 
-        foreach (['0000.366.228-09', '11.6211.605/0001-73', '22851807000127'] as $valor) {
+        foreach (['0000.366.228-09', '11.6211.605/0001-73', '22851807000127', '12.ABC.345/01DE35'] as $valor) {
 
             $validator = Validator::make(
                 ['invalido' => $valor],
