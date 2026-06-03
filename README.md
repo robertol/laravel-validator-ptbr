@@ -15,6 +15,10 @@ Esta biblioteca adiciona validações brasileira ao Laravel, como CPF, CNPJ, Pla
         <td>^12.0</td>
         <td>^12.0</td>
     </tr>
+     <tr>
+        <td>^13.0</td>
+        <td>^13.0</td>
+    </tr>
 </table>
 
 ## Instalação
