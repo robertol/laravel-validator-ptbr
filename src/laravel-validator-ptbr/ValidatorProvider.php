@@ -37,7 +37,6 @@ class ValidatorProvider extends ServiceProvider
             'ddi'                            => \ValidatorPTBr\Rules\DDI::class,
             'ddi_sem_mascara'                => \ValidatorPTBr\Rules\DDISemMascara::class,
             'formato_cnpj'                   => \ValidatorPTBr\Rules\FormatoCnpj::class,
-            'formato_cnpj_alpha'             => \ValidatorPTBr\Rules\FormatoCnpjAlpha::class,
             'formato_cpf'                    => \ValidatorPTBr\Rules\FormatoCpf::class,
             'telefone'                       => \ValidatorPTBr\Rules\Telefone::class,
             'telefone_com_ddd'               => \ValidatorPTBr\Rules\TelefoneComDdd::class,

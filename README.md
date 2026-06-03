@@ -57,7 +57,7 @@ A diferença é que será possível usar os seguintes métodos de validação:
 | cnpj_alpha               | Valida se o campo é um CNPJ Alfanumérico válido. É possível gerar um CNPJ Alfanumérico valido em [geradorbrasil.com](https://geradorbrasil.com/gerador-de-cnpj-alfanumerico) |
 | cpf                      | Valida se o campo é um CPF válido. É possível gerar um CPF válido para seus testes utilizando o site [geradordecpf.org](http://geradordecpf.org).                            |
 | cns                      | Valida se o campo é um CNS válido. Use o site [geradornv.com.br](https://geradornv.com.br/gerador-cns/) para testar.                                                         |
-| formato_cnpj             | Valida se o campo tem uma máscara de CNPJ correta (**`99.999.999/9999-99`**).                                                                                                |
+| formato_cnpj             | Valida se o campo tem máscara de CNPJ correta, numérico (**`99.999.999/9999-99`**) ou alfanumérico (**`12.ABC.345/01DE-35`**).                                              |
 | formato_cpf              | Valida se o campo tem uma máscara de CPF correta (**`999.999.999-99`**).                                                                                                     |
 | formato_cep              | Valida se o campo tem uma máscara de correta (**`99999-999`** ou **`99.999-999`**).                                                                                          |
 | telefone                 | Valida se o campo tem umas máscara de telefone (**`9999-9999`**).                                                                                                            |
@@ -65,7 +65,6 @@ A diferença é que será possível usar os seguintes métodos de validação:
 | telefone_com_codigo      | Valida se o campo tem umas máscara de telefone com DDD (**`+55(99)9999-9999`**).                                                                                             |
 | formato_placa_de_veiculo | Valida se o campo tem o formato válido de uma placa de veículo (incluindo o padrão MERCOSUL).                                                                                |
 | formato_pis              | Valida se o campo tem o formato de PIS.                                                                                                                                      |
-| formato_cnpj_alpha       | Valida se o campo tem o formato de CNPJ Alfanumérico.                                                                                                                        |
 | pis                      | Valida se o PIS é válido.                                                                                                                                                    |
 | cpf_ou_cnpj              | Valida se o campo é um CPF ou CNPJ .                                                                                                                                         |
 | formato_cpf_ou_cnpj      | Valida se o campo contém um formato de CPF ou CNPJ.                                                                                                                          |
@@ -152,7 +151,6 @@ Caso tenha necessidade de acessar alguma regra separadamente, você poderá ter 
 \ValidatorPTBr\Rules\DDI::class,
 \ValidatorPTBr\Rules\DDISemMascara::class,
 \ValidatorPTBr\Rules\FormatoCnpj::class,
-\ValidatorPTBr\Rules\FormatoCnpjAlpha::class,
 \ValidatorPTBr\Rules\FormatoCpf::class,
 \ValidatorPTBr\Rules\Telefone::class,
 \ValidatorPTBr\Rules\TelefoneComDdd::class,

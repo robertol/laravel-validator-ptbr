@@ -13,16 +13,11 @@ class FormatoCnpj implements ValidationRule
     use HasValidationRule;
     
     /**
-     * 
-     * Valida o formato do cnpj
-     * 
-     * @param string $attribute
-     * @param string $value
-     * @return boolean
-    */
+     * Valida o formato do CNPJ (numérico ou alfanumérico).
+     */
     public function passes($attribute, $value)
     {
-        return preg_match('/^[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}\/[0-9A-Z]{4}-\d{2}$/', $value) > 0;
+        return preg_match('/^[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}\/[0-9A-Z]{4}-\d{2}$/i', strtoupper($value)) > 0;
     }
 
     public function message()
